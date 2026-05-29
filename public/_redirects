@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects
+# The site is bilingual (ar/en). The root has no page of its own — send
+# visitors to the Arabic default; the in-page language switcher covers English.
+/    /ar/    302

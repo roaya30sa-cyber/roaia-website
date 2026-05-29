@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "roaia-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "downloads-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5055", "--directory", ".preview"],
+      "port": 5055
+    }
+  ]
+}

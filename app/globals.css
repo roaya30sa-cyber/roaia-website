@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ROAIA (رؤية) — Brand Design System
+   Trust & Authority: Deep Navy + Premium Gold on light grounds
+   ============================================================ */
+
+@theme {
+  /* Navy / authority */
+  --color-navy-950: #060b18;
+  --color-navy-900: #0a1428;
+  --color-navy-850: #0f1d36;
+  --color-navy-800: #15243f;
+  --color-navy-700: #1e3358;
+  --color-navy-600: #2a4675;
+
+  /* Gold / premium accent */
+  --color-gold-200: #f4e3b2;
+  --color-gold-300: #e8c97e;
+  --color-gold-400: #d8b256;
+  --color-gold-500: #ca8a04;
+  --color-gold-600: #a3700a;
+  --color-gold-700: #7c560c;
+
+  /* Neutrals */
+  --color-cloud: #f8fafc;
+  --color-mist: #eef2f7;
+
+  /* Fonts (wired in layout via next/font CSS variables) */
+  --font-display: var(--font-lexend), var(--font-plex-ar), system-ui, sans-serif;
+  --font-body: var(--font-source), var(--font-plex-ar), system-ui, sans-serif;
+  --font-arabic: var(--font-plex-ar), system-ui, sans-serif;
+
+  /* Easing */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0a1428;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+/* Locale-aware typography: Arabic gets the Arabic family for everything */
+[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* ---------- Utilities ---------- */
+.text-gradient-gold {
+  background: linear-gradient(100deg, #f4e3b2 0%, #d8b256 38%, #ca8a04 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.glass-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(15, 29, 54, 0.08);
+}
+
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(202, 138, 4, 0.55), transparent);
+  height: 1px;
+}
+
+.glow-gold {
+  box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.25), 0 18px 50px -18px rgba(202, 138, 4, 0.5);
+}
+
+.ring-grid {
+  background-image:
+    linear-gradient(rgba(15, 29, 54, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 29, 54, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.ring-grid-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Animated marquee for partners */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 28s linear infinite; }
+[dir="rtl"] .animate-marquee { animation-direction: reverse; }
+
+/* Slow float for 3D fallback orbs */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-18px) scale(1.04); }
+}
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+
+/* Focus visibility (a11y) */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(202, 138, 4, 0.25);
+  color: #0a1428;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: #0a1428; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ca8a04, #a3700a);
+  border-radius: 999px;
+  border: 3px solid #0a1428;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
