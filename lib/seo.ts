@@ -22,6 +22,19 @@ export const ORG_LOGO_URL = `${SITE_URL}/brand/logo.png`;
 export const OG_IMAGE_URL = `${SITE_URL}/brand/og-roaia.jpg`;
 
 /**
+ * Official social profiles — single source of truth.
+ * Fed into JSON-LD `sameAs` (helps Google link the business entity to its
+ * verified social presence) and rendered as footer icon links.
+ */
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/roay_20",
+  facebook: "https://www.facebook.com/profile.php?id=61570405374149",
+  tiktok: "https://www.tiktok.com/@roaya_11",
+} as const;
+
+export const SOCIAL_SAME_AS: string[] = Object.values(SOCIAL_LINKS);
+
+/**
  * Build a fully-formed Metadata object for a page, including canonical URL,
  * hreflang alternates for every locale, OpenGraph and Twitter cards.
  *
@@ -184,7 +197,7 @@ export function organizationJsonLd(locale: Locale) {
         knowsLanguage: ["ar", "en"],
         address,
         areaServed,
-        sameAs: ["https://www.roaia.org"],
+        sameAs: SOCIAL_SAME_AS,
         contactPoint: {
           "@type": "ContactPoint",
           telephone: ORG_PHONE,
@@ -220,7 +233,7 @@ export function organizationJsonLd(locale: Locale) {
         knowsLanguage: ["ar", "en"],
         parentOrganization: { "@id": orgId },
         hasOfferCatalog: offerCatalog,
-        sameAs: ["https://www.roaia.org"],
+        sameAs: SOCIAL_SAME_AS,
       },
     ],
   };

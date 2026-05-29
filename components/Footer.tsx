@@ -2,10 +2,17 @@ import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import Logo from "@/components/ui/Logo";
+import { SOCIAL_LINKS } from "@/lib/seo";
+import { InstagramIcon, FacebookIcon, TikTokIcon } from "@/components/ui/Icons";
 
 export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const base = `/${locale}`;
   const year = new Date().getFullYear();
+  const socials = [
+    { href: SOCIAL_LINKS.instagram, label: "Instagram", Icon: InstagramIcon },
+    { href: SOCIAL_LINKS.facebook, label: "Facebook", Icon: FacebookIcon },
+    { href: SOCIAL_LINKS.tiktok, label: "TikTok", Icon: TikTokIcon },
+  ];
   const quick = [
     { href: base, label: dict.nav.home },
     { href: `${base}/about`, label: dict.nav.about },
@@ -29,6 +36,26 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <div className="lg:col-span-1">
             <Logo locale={locale} tone="light" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">{dict.footer.about}</p>
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">
+                {locale === "ar" ? "تابعنا" : "Follow us"}
+              </p>
+              <div className="mt-3 flex items-center gap-2.5">
+                {socials.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/70 transition-colors hover:border-gold-400/50 hover:bg-gold-500/10 hover:text-gold-300 cursor-pointer"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div>
