@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Lexend, Source_Sans_3, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "../globals.css";
@@ -21,6 +21,14 @@ const plexAr = IBM_Plex_Sans_Arabic({
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0a1428" },
+    { media: "(prefers-color-scheme: dark)", color: "#060b18" },
+  ],
+  colorScheme: "light",
+};
 
 export async function generateMetadata({
   params,

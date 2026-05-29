@@ -12,6 +12,16 @@ export const SITE_URL = "https://www.roaia.org";
 export const SITE_NAME = "Roaia";
 
 /**
+ * Brand assets referenced from structured data. These point at real `.png`/`.jpg`
+ * files under /public so Cloudflare serves them with a correct `image/*` MIME type.
+ * (The metadata-route files `/icon` and `/opengraph-image` are emitted *without* a
+ * file extension during static export, so Cloudflare serves them as
+ * `application/octet-stream` — which Google rejects as an Organization logo/image.)
+ */
+export const ORG_LOGO_URL = `${SITE_URL}/brand/logo.png`;
+export const OG_IMAGE_URL = `${SITE_URL}/brand/og-roaia.jpg`;
+
+/**
  * Build a fully-formed Metadata object for a page, including canonical URL,
  * hreflang alternates for every locale, OpenGraph and Twitter cards.
  *
@@ -37,12 +47,22 @@ export function buildMetadata({
   for (const l of locales) languages[l] = `${SITE_URL}/${l}${path}`;
   languages["x-default"] = `${SITE_URL}/ar${path}`;
 
-  const ogImage = image ?? `${SITE_URL}/brand/og-roaia.jpg`;
+  const ogImage = image ?? OG_IMAGE_URL;
+  const orgName = locale === "ar" ? "رؤية للحلول الأعمال" : "Roaia Business Solutions";
 
   return {
     title,
     description,
     keywords,
+    applicationName: SITE_NAME,
+    authors: [{ name: orgName, url: SITE_URL }],
+    creator: orgName,
+    publisher: orgName,
+    category: "business",
+    // Stop iOS from auto-linking the many standalone numbers on the site
+    // (ISO codes, stats) as phone numbers, which breaks layout/intent.
+    formatDetection: { telephone: false },
+    appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },
     metadataBase: new URL(SITE_URL),
     alternates: { canonical, languages },
     openGraph: {
@@ -60,7 +80,17 @@ export function buildMetadata({
       description,
       images: [ogImage],
     },
-    robots: { index: true, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
   };
 }
 
@@ -142,8 +172,8 @@ export function organizationJsonLd(locale: Locale) {
         name: orgName,
         alternateName: ["Roaia", "رؤية"],
         url: `${SITE_URL}/${locale}`,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/icon`, caption: orgName },
-        image: `${SITE_URL}/opengraph-image`,
+        logo: { "@type": "ImageObject", url: ORG_LOGO_URL, width: 1024, height: 540, caption: orgName },
+        image: OG_IMAGE_URL,
         description,
         slogan: isAr
           ? "الشريك الاستراتيجي للنمو المستدام"
@@ -178,8 +208,8 @@ export function organizationJsonLd(locale: Locale) {
         "@id": businessId,
         name: orgName,
         url: `${SITE_URL}/${locale}`,
-        image: `${SITE_URL}/opengraph-image`,
-        logo: `${SITE_URL}/icon`,
+        image: OG_IMAGE_URL,
+        logo: ORG_LOGO_URL,
         description,
         telephone: ORG_PHONE,
         email: ORG_EMAIL,
@@ -253,7 +283,7 @@ export function articleJsonLd({
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon` },
+      logo: { "@type": "ImageObject", url: ORG_LOGO_URL },
     },
   };
 }
